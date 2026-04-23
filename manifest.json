@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "Live Cricket Tracker Pro",
+  "version": "9.0",
+  "permissions": ["storage"],
+  "host_permissions": [
+    "https://api.cricapi.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "css": ["style.css"]
+    }
+  ]
+}

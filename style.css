@@ -1,0 +1,326 @@
+/* ===== SIDEBAR ===== */
+#cricket-sidebar {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 300px;
+  height: 100vh;
+  background: #0d0d0d;
+  color: #f0f0f0;
+  z-index: 999999;
+  overflow-y: auto;
+  font-family: Arial, sans-serif;
+  border-left: 1px solid #2a2a2a;
+  transition: width 0.3s ease;
+  box-shadow: -4px 0 24px rgba(0, 0, 0, 0.6);
+}
+
+#cricket-sidebar.collapsed {
+  width: 40px;
+  overflow: hidden;
+}
+
+.sidebar-content {
+  opacity: 1;
+  transition: opacity 0.15s ease;
+  min-width: 260px;
+}
+
+#cricket-sidebar.collapsed .sidebar-content {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ===== TOGGLE BUTTON ===== */
+#toggle-btn {
+  position: absolute;
+  left: -16px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 32px;
+  height: 32px;
+  background: #e91e63;
+  border: none;
+  border-radius: 50%;
+  color: white;
+  font-size: 13px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  box-shadow: -2px 0 10px rgba(0, 0, 0, 0.5);
+  transition: background 0.2s;
+  line-height: 1;
+}
+
+#toggle-btn:hover {
+  background: #c2185b;
+}
+
+/* ===== HEADER ===== */
+.header {
+  background: linear-gradient(135deg, #e91e63, #c2185b);
+  padding: 14px 16px;
+  text-align: center;
+  font-weight: bold;
+  font-size: 15px;
+  letter-spacing: 0.5px;
+  border-bottom: 1px solid #ad1457;
+  user-select: none;
+}
+
+/* ===== TOPBAR ===== */
+.topbar {
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border-bottom: 1px solid #1e1e1e;
+  background: #111;
+}
+
+select,
+input[type="text"] {
+  width: 100%;
+  padding: 7px 10px;
+  background: #1a1a1a;
+  border: 1px solid #2e2e2e;
+  border-radius: 6px;
+  color: #f0f0f0;
+  font-size: 13px;
+  box-sizing: border-box;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+select:focus,
+input[type="text"]:focus {
+  border-color: #e91e63;
+}
+
+select option {
+  background: #1a1a1a;
+}
+
+/* ===== MATCH CARD ===== */
+.match {
+  background: #161616;
+  margin: 8px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #222;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.match:hover {
+  background: #1c1c1c;
+  border-color: #e91e63;
+}
+
+.match-name {
+  font-size: 13px;
+  font-weight: bold;
+  color: #ffffff;
+  line-height: 1.4;
+  margin-bottom: 6px;
+}
+
+.match-meta {
+  margin-bottom: 6px;
+}
+
+.match-score {
+  font-size: 12px;
+  color: #cccccc;
+  margin-bottom: 4px;
+  line-height: 1.6;
+}
+
+.match-score b {
+  color: #ffffff;
+}
+
+.match-status {
+  font-size: 11px;
+  color: #888;
+  margin-bottom: 8px;
+  line-height: 1.4;
+}
+
+/* ===== LIVE BADGE ===== */
+.live-badge {
+  display: inline-block;
+  background: #e91e63;
+  color: white;
+  font-size: 10px;
+  font-weight: bold;
+  padding: 2px 8px;
+  border-radius: 20px;
+  letter-spacing: 0.5px;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}
+
+/* ===== PIN BUTTON ===== */
+.pin {
+  background: #1565c0;
+  color: white;
+  border: none;
+  padding: 5px 12px;
+  border-radius: 5px;
+  font-size: 11px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.pin:hover {
+  background: #1976d2;
+}
+
+/* ===== SUGGESTIONS ===== */
+.suggestion {
+  background: #1a1a1a;
+  padding: 8px 12px;
+  cursor: pointer;
+  font-size: 12px;
+  color: #ddd;
+  border-bottom: 1px solid #222;
+  transition: background 0.15s;
+}
+
+.suggestion:hover {
+  background: #252525;
+  color: #fff;
+}
+
+/* ===== NO MATCHES ===== */
+.no-matches {
+  padding: 16px 12px;
+  color: #ffcc00;
+  font-size: 13px;
+  line-height: 1.6;
+  text-align: center;
+  margin-top: 20px;
+}
+
+.no-matches small {
+  color: #888;
+  font-size: 11px;
+}
+
+/* ===== MATCH LIST ===== */
+#matchList {
+  padding-bottom: 24px;
+}
+
+/* ===== FLOATING BOX ===== */
+#floating-box {
+  position: fixed;
+  top: 120px;
+  left: 100px;
+  width: 250px;
+  background: #0d0d0d;
+  color: #f0f0f0;
+  padding: 14px;
+  border-radius: 12px;
+  z-index: 999999;
+  cursor: move;
+  border: 1px solid #2e2e2e;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.7);
+  user-select: none;
+  transition: border-color 0.3s ease;
+}
+
+.float-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.float-name {
+  font-size: 13px;
+  font-weight: bold;
+  color: #ffffff;
+  line-height: 1.4;
+  margin-bottom: 12px;
+  border-bottom: 1px solid #1e1e1e;
+  padding-bottom: 10px;
+}
+
+.float-section {
+  margin-bottom: 10px;
+}
+
+.float-label {
+  font-size: 11px;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 4px;
+}
+
+.float-value {
+  font-size: 12px;
+  color: #cccccc;
+  line-height: 1.7;
+}
+
+.float-value b {
+  color: #ffffff;
+}
+
+.float-status {
+  font-size: 11px;
+  color: #888;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid #1e1e1e;
+  line-height: 1.4;
+}
+
+/* ===== UNPIN BUTTON ===== */
+#unpin {
+  background: transparent;
+  color: #888;
+  border: 1px solid #333;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s, color 0.2s;
+  flex-shrink: 0;
+}
+
+#unpin:hover {
+  background: #b71c1c;
+  color: white;
+  border-color: #b71c1c;
+}
+
+/* ===== SCROLLBAR ===== */
+#cricket-sidebar::-webkit-scrollbar {
+  width: 4px;
+}
+
+#cricket-sidebar::-webkit-scrollbar-track {
+  background: #0d0d0d;
+}
+
+#cricket-sidebar::-webkit-scrollbar-thumb {
+  background: #2e2e2e;
+  border-radius: 4px;
+}
+
+#cricket-sidebar::-webkit-scrollbar-thumb:hover {
+  background: #e91e63;
+}
